@@ -2,7 +2,7 @@
 window.FILMS=(function(){
   var all=new Map(),max=(matchMedia('(pointer:coarse)').matches?6:12)*1048576;
   function far(v){var r=v.getBoundingClientRect();return Math.max(0,r.top-innerHeight,-r.bottom)}
-  function drop(v){var f=all.get(v);if(!f)return;all.delete(v);clearTimeout(f.wait);if(f.ctl)f.ctl.abort();if(f.obj){v.pause();v.classList.remove('on');v.removeAttribute('src');v.load();URL.revokeObjectURL(f.obj)}}
+  function drop(v){var f=all.get(v);if(!f)return;all.delete(v);clearTimeout(f.wait);if(f.ctl)f.ctl.abort();if(f.obj){v.pause();v.classList.remove('on');v.removeAttribute('src');v.load();setTimeout(function(){URL.revokeObjectURL(f.obj)},1000)}} // Safari may still be opening the film: let go a moment later
   // true when a download has started now; after three failures it waits until the film has been far away
   function get(v,url,done){
     var f=all.get(v);if(f&&f.url!==url){drop(v);f=null}
