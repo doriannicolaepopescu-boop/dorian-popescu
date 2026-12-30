@@ -120,9 +120,24 @@ figcaption{margin-top:12px}figcaption b,figcaption span{display:block}
  .terms{grid-template-columns:1fr}.terms .btn{width:100%}
  .studio{padding-top:92px}.studio .lead2{grid-template-columns:1fr}.studio ul{grid-template-columns:1fr 1fr;gap:22px 12px}.studio .speaker{grid-row:auto;grid-column:1/3}.studio h2{font-size:9.6vw}
 }
-/* contact: the address with its copy button; the three labels share one place, so nothing moves when they change */
-.addr{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}.js .end .mail{user-select:text;-webkit-user-select:text}
-html:not(.js) .copy{display:none}.copy{display:inline-grid;align-items:center;justify-items:center}.copy span{grid-area:1/1;visibility:hidden}.copy:not([data-now]) span:nth-child(1),.copy[data-now=yes] span:nth-child(2),.copy[data-now=no] span:nth-child(3){visibility:visible}
-.copy:hover{background:var(--ink);color:#fff}.copy:active{background:#3b322d}
+/* contact: the address with its copy buttons and short brief; the three labels share one place, so nothing moves when they change */
+.addr{position:relative;display:grid;justify-items:start;gap:2px;border-radius:14px}
+.addr .mail{min-height:44px}
+.js .end .mail{user-select:text;-webkit-user-select:text}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;margin-left:-10px}
+html:not(.js) .copy{display:none}
+.copy,.brief summary{padding:0 10px}
+.copy{display:inline-grid;align-items:center;justify-items:center}
+.copy span{grid-area:1/1;visibility:hidden}
+.copy:not([data-now]) span:nth-child(1),.copy[data-now=yes] span:nth-child(2),.copy[data-now=no] span:nth-child(3){visibility:visible}
+.copy:hover,.brief summary:hover{background:var(--ink);color:#fff}
+.copy:active,.brief summary:active{background:#3b322d}
+.brief{display:inline-block}
+.brief summary{display:inline-flex;align-items:center;list-style:none}
+.brief summary::-webkit-details-marker{display:none}
+.brief-text{position:absolute;left:0;bottom:calc(100% + 12px);z-index:6;width:min(26em,calc(100vw - 2*var(--pad)));max-height:46vh;overflow:auto;padding:16px 18px;border-radius:16px;background:var(--ink);color:#fff;font:450 15px/1.5 One,system-ui,sans-serif;white-space:pre-wrap;box-shadow:0 20px 50px #0000004d;user-select:text;-webkit-user-select:text}
+.addr[data-arrived]{animation:arrive 1.5s var(--out)}
+@keyframes arrive{0%{box-shadow:0 0 0 0 #fff0,0 0 0 0 #17110e00}18%{box-shadow:0 0 0 12px #ffffff47,0 0 0 14.5px var(--ink)}75%{box-shadow:0 0 0 12px #ffffff38,0 0 0 14.5px #17110ecc}100%{box-shadow:0 0 0 12px #fff0,0 0 0 14.5px #17110e00}}
+@media(prefers-reduced-motion:reduce){.addr[data-arrived]{animation:none;box-shadow:0 0 0 12px #ffffff40,0 0 0 14.5px var(--ink)}}
 .stroke .near{display:none}
-@media(max-width:820px){.stroke .near{display:flex;min-height:56px;margin-top:14px}.addr{gap:0 8px}.copy{padding:0 8px;margin-left:-8px}}
+@media(max-width:820px){.stroke .near{display:flex;min-height:56px;margin-top:14px}.acts{margin-left:-8px;gap:0 2px}.copy,.brief summary{padding:0 8px}.brief-text{left:0;right:0;width:auto}}
